@@ -1,0 +1,34 @@
+<div class="cookie-banner" id="cookieBanner">
+    <h4 class="cookie-title">This website uses cookies.</h4>
+    <div class="cookie-text">
+        <p>We use cookies to analyze website traffic and optimize your website experience. By accepting our use of cookies, your data will be aggregated with all other user data.</p>
+    </div>
+    <div class="cookie-buttons">
+        <button id="declineCookies" class="cookie-btn cookie-decline">Decline</button>
+        <button id="acceptCookies" class="cookie-btn cookie-accept">Accept</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cookieBanner = document.getElementById('cookieBanner');
+        const acceptBtn = document.getElementById('acceptCookies');
+        const declineBtn = document.getElementById('declineCookies');
+        
+        if (!localStorage.getItem('cookiesAccepted')) {
+            cookieBanner.style.display = 'block';
+        } else {
+            cookieBanner.style.display = 'none';
+        }
+        
+        acceptBtn.addEventListener('click', function() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            cookieBanner.style.display = 'none';
+        });
+        
+        declineBtn.addEventListener('click', function() {
+            localStorage.setItem('cookiesAccepted', 'false');
+            cookieBanner.style.display = 'none';
+        });
+    });
+</script>

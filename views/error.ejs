@@ -1,0 +1,17 @@
+<div class="container">
+    <div class="row justify-center" style="min-height: 60vh; align-items: center;">
+        <div class="col-md-8 text-center">
+            <h1 style="font-size: 80px; color: var(--danger); margin-bottom: 0;">Error</h1>
+            <h2 style="font-size: 32px; margin-bottom: 24px;">Something Went Wrong</h2>
+            <p style="font-size: 18px; margin-bottom: 32px; color: var(--dark-gray);">
+                We're sorry, but something went wrong. Please try again later.
+            </p>
+            <a href="/" class="btn btn-primary">Go to Homepage</a>
+            <% if (error && error.message) { %>
+                <p style="margin-top: 32px; font-size: 14px; color: var(--gray);">
+                    Error: <%= error.message %>
+                </p>
+            <% } %>
+        </div>
+    </div>
+</div>

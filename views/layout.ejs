@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title ? title + ' - ' : '' %>IBD Patient Support Foundation (India)</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Gudea:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/images/favicon.png">
+</head>
+<body>
+    <%- include('partials/header') %>
+    
+    <main class="page-inner">
+        <%- body %>
+    </main>
+    
+    <%- include('partials/footer') %>
+    <%- include('partials/cookie-banner') %>
+    <%- include('partials/messaging-widget') %>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

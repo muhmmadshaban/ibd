@@ -1,0 +1,308 @@
+<!-- About Section -->
+<section class="section bg-white">
+    <div class="container">
+        <h2 class="section-title"><span>About Us</span></h2>
+        
+        <div class="row justify-center">
+            <div class="col-md-8 text-center">
+                <p class="about-text">
+                    <%- about ? about.content : 'IBD Patient Support Foundation (India), also known as IBD India, is a registered non-profit organization working to support persons with Inflammatory Bowel Diseases (IBD) in India.' %>
+                </p>
+                <a href="/about" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Healthcare Support Services -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title"><span>Healthcare Support Services</span></h2>
+        
+        <div class="cards-grid">
+            <% 
+            const healthcareResources = resources.filter(r => ['therapy', 'doctor', 'financial'].includes(r.type)).slice(0, 3);
+            healthcareResources.forEach(resource => { 
+            %>
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title"><%= resource.title %></h3>
+                        <p class="card-text"><%= resource.description %></p>
+                        <a href="<%= resource.link %>" target="_blank" class="card-btn"><%= resource.buttonText %></a>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<!-- Peer Support Groups -->
+<section class="section bg-white">
+    <div class="container">
+        <h2 class="section-title"><span>Peer Support Groups</span></h2>
+        
+        <div class="cards-grid">
+            <% 
+            const peerResources = resources.filter(r => r.type === 'whatsapp').slice(0, 3);
+            peerResources.forEach(resource => { 
+            %>
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title"><%= resource.title %></h3>
+                        <p class="card-text"><%= resource.description %></p>
+                        <a href="<%= resource.link %>" target="_blank" class="card-btn"><%= resource.buttonText %></a>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletters -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title"><span>IBD India Newsletter - Q1 2025</span></h2>
+        
+        <div class="row justify-center">
+            <div class="col-md-8 text-center">
+                <div class="newsletter-links">
+                    <% 
+                    const pdfPublications = publications.filter(p => p.type === 'pdf');
+                    pdfPublications.forEach((pub, index) => { 
+                    %>
+                        <a href="<%= pub.fileUrl || pub.url %>" target="_blank" class="newsletter-link <%= index > 0 ? 'newsletter-link-ml' : '' %>">
+                            <span>Download <%= pub.title.includes('Hindi') ? 'Hindi' : 'English' %> Edition</span>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="icon-ml">
+                                <path fill-rule="evenodd" d="M7.861 4.125c-.335-.293-.84-.039-.84.424L7 19.362c0 .446.481.697.811.424l8.693-7.203a.56.56 0 0 0 .011-.836L7.861 4.125z"></path>
+                            </svg>
+                        </a>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events Gallery - Dynamic from Database -->
+<% if (events && events.length > 0) { %>
+    <% 
+    const meetupEvents = events.filter(e => e.category === 'meetup').slice(0, 3);
+    const conferenceEvents = events.filter(e => e.category === 'conference').slice(0, 6);
+    const summitEvents = events.filter(e => e.category === 'summit' || e.title.includes('Bridging Rare')).slice(0, 3);
+    %>
+    
+    <% if (meetupEvents.length > 0) { %>
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="section-title"><span>Community Meetups Gallery - World IBD Day - May 2024</span></h2>
+            <div class="gallery-grid">
+                <% meetupEvents.forEach(event => { %>
+                    <% if (event.images && event.images.length > 0) { %>
+                        <% event.images.slice(0, 1).forEach(image => { %>
+                        <div class="gallery-item">
+                            <img src="<%= image.url %>" alt="<%= event.title %>">
+                            <div class="gallery-overlay">
+                                <h3><%= event.location || 'Hyderabad' %></h3>
+                                <p><%= new Date(event.date).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) %></p>
+                            </div>
+                        </div>
+                        <% }) %>
+                    <% } %>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+    <% } %>
+    
+    <% if (conferenceEvents.length > 0) { %>
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title"><span>CCFI National Meeting - IBD Vizag - October 2024</span></h2>
+            <div class="gallery-grid">
+                <% conferenceEvents.forEach(event => { %>
+                    <% if (event.images && event.images.length > 0) { %>
+                        <% event.images.slice(0, 2).forEach(image => { %>
+                        <div class="gallery-item">
+                            <img src="<%= image.url %>" alt="<%= event.title %>">
+                            <div class="gallery-overlay">
+                                <h3><%= event.location || 'Vizag' %></h3>
+                                <p>October 2024</p>
+                            </div>
+                        </div>
+                        <% }) %>
+                    <% } %>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+    <% } %>
+    
+    <% if (summitEvents.length > 0) { %>
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="section-title"><span>Bridging Rare Summit - November 2024</span></h2>
+            <div class="gallery-grid">
+                <% summitEvents.forEach(event => { %>
+                    <% if (event.images && event.images.length > 0) { %>
+                        <% event.images.slice(0, 1).forEach(image => { %>
+                        <div class="gallery-item">
+                            <img src="<%= image.url %>" alt="<%= event.title %>">
+                            <div class="gallery-overlay">
+                                <h3>Policy Advocacy Presentation</h3>
+                                <p>November 2024</p>
+                            </div>
+                        </div>
+                        <% }) %>
+                    <% } %>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+    <% } %>
+<% } %>
+
+<!-- Video Resources -->
+<section class="section bg-white">
+    <div class="container">
+        <h2 class="section-title"><span>Video Resources</span></h2>
+        
+        <div class="cards-grid">
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Understanding IBD</h3>
+                        <p class="card-text">Educational videos explaining Inflammatory Bowel Disease, symptoms, diagnosis, and treatment options.</p>
+                        <a href="https://www.youtube.com/playlist?list=PLNqy_LxNK5-iFHmYLwnIEuHYQW_0LBfM7" target="_blank" class="card-btn">Watch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Patient Stories & Interviews</h3>
+                        <p class="card-text">Real stories of courage and resilience from IBD warriors across India.</p>
+                        <a href="https://www.youtube.com/playlist?list=PLNqy_LxNK5-hFoFMnJ2RuaymqpLNCCA5O" target="_blank" class="card-btn">Watch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Mental Health Resources</h3>
+                        <p class="card-text">Expert talks and resources focused on mental well-being for IBD patients.</p>
+                        <a href="https://www.youtube.com/playlist?list=PLNqy_LxNK5-g6xvc_EuPyX-EDPgEWKJTD" target="_blank" class="card-btn">Watch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Diet & Nutrition</h3>
+                        <p class="card-text">Guidance on managing IBD through diet and nutrition from expert dietitians.</p>
+                        <a href="https://www.youtube.com/playlist?list=PLNqy_LxNK5-g1z0gmI-A_AVBOdqqvTCU8" target="_blank" class="card-btn">Watch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Work So Far -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title"><span>Our Work So Far</span></h2>
+        
+        <div class="row justify-center">
+            <div class="col-md-10">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 class="timeline-period">Apr 2020 - Dec 2021</h3>
+                        <ul class="timeline-list">
+                            <li>Created the first public repository of expert interviews, patient stories, panel discussions</li>
+                            <li>Collaborated with AIIMS, New Delhi for IBD NutriCare App onboarding</li>
+                            <li>Trained Patient Counselors under IBD-CARE program with CCFI</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-period">Jan 2022 - Dec 2023</h3>
+                        <ul class="timeline-list">
+                            <li>Represented IBD Community at Asia-Pacific IBD Conference 2022</li>
+                            <li>Collaborated with Enable India for free counseling services</li>
+                            <li>Enabled academic thesis on lives of women with IBD in India</li>
+                            <li>Participated in IBD CrossTalk at AIG IBD Summit 2023</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="timeline-period">Jan 2024 - Dec 2024</h3>
+                        <ul class="timeline-list">
+                            <li>Extended free counseling service to caregivers</li>
+                            <li>International Journal Publications on Men's Health and Medical Trauma</li>
+                            <li>Collaborated with Multifly Lifestyle for ostomate support clothing</li>
+                            <li>Donated laptops to support education of young girls with IBD</li>
+                            <li>Collaborated with QPR Institute India for suicide intervention training</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="partners-section">
+                        <h3 class="partners-title">National Partners and Collaborators</h3>
+                        <ul class="partners-list">
+                            <li>Colitis and Crohn's Foundation (India)</li>
+                            <li>All India Institute of Medical Sciences (New Delhi)</li>
+                            <li>Enable India</li>
+                            <li>Multifly Lifestyle</li>
+                            <li>QPR Institute India</li>
+                            <li>Mariwala Health Initiative</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="partners-section">
+                        <h3 class="partners-title">International Partners and Collaborators</h3>
+                        <ul class="partners-list">
+                            <li>School of Pharmacy at the University of Maryland</li>
+                            <li>Patient Centered Outcomes Research Institute</li>
+                            <li>Elevate Advocacy</li>
+                            <li>ICONplc</li>
+                            <li>Center for Information and Study on Clinical Research Participation</li>
+                            <li>Connecting to Cure Crohn's and Colitis</li>
+                            <li>Generation Patient</li>
+                            <li>Crohn’s and Colitis Young Adults Network</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- In the News -->
+<section class="section bg-white">
+    <div class="container">
+        <h2 class="section-title"><span>In the News</span></h2>
+        
+        <div class="row justify-center">
+            <div class="col-md-10">
+                <% 
+                const newsItems = publications.filter(p => p.type === 'news').slice(0, 5);
+                newsItems.forEach((news, index) => { 
+                %>
+                    <div class="news-item <%= index < newsItems.length - 1 ? 'news-item-border' : '' %>">
+                        <h3 class="news-title"><%= news.title %></h3>
+                        <p class="news-description"><%= news.description || '' %></p>
+                        <a href="<%= news.url %>" target="_blank" class="news-link">
+                            Read More
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="icon-ml">
+                                <path fill-rule="evenodd" d="M7.861 4.125c-.335-.293-.84-.039-.84.424L7 19.362c0 .446.481.697.811.424l8.693-7.203a.56.56 0 0 0 .011-.836L7.861 4.125z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</section>
