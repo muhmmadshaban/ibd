@@ -5,20 +5,26 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "test-email": "node test-email.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "ejs": "^3.1.9",
-    "mongoose": "^8.0.0",
-    "dotenv": "^16.3.1",
-    "express-session": "^1.17.3",
+    "admin-lte": "^4.0.0-rc6",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.2",
+    "cloudinary": "^1.41.3",
     "connect-mongo": "^5.0.0",
-    "method-override": "^3.0.0",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
     "express-ejs-layouts": "^2.5.1",
-    "multer": "^1.4.5-lts.1",
-    "cloudinary": "^1.41.0",
-    "multer-storage-cloudinary": "^4.0.0"
+    "express-session": "^1.17.3",
+    "jquery": "^3.7.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.0.0",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemailer": "^6.9.7"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"

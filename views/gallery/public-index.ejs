@@ -1,0 +1,271 @@
+<%- include('../partials/header') %>
+
+<section class="page-header bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="page-title">Event Gallery</h1>
+                <p class="page-subtitle">Memories from our community meetups, conferences, and events</p>
+            </div>
+            <div class="col-md-4">
+                <div class="category-filter text-md-right">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" data-toggle="dropdown">
+                            <i class="fas fa-filter mr-2"></i>
+                            <%= currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1) %> Gallery
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item <%= currentCategory === 'all' ? 'active' : '' %>" href="/gallery">
+                                <i class="fas fa-images mr-2"></i> All Galleries
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <% categories.forEach(category => { %>
+                                <a class="dropdown-item <%= currentCategory === category ? 'active' : '' %>" 
+                                   href="/gallery/category/<%= category %>">
+                                    <i class="fas fa-folder mr-2"></i> 
+                                    <%= category.charAt(0).toUpperCase() + category.slice(1) %>
+                                </a>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section py-5">
+    <div class="container">
+        <% if (galleries && galleries.length > 0) { %>
+            <div class="row">
+                <% galleries.forEach(gallery => { %>
+                    <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                        <div class="gallery-card">
+                            <div class="gallery-card-image">
+                                <img src="<%= gallery.coverImage %>" alt="<%= gallery.title %>">
+                                <div class="gallery-card-overlay">
+                                    <div class="gallery-card-actions">
+                                        <a href="/gallery/<%= gallery._id %>" class="btn btn-light btn-sm">
+                                            <i class="fas fa-eye mr-1"></i> View Gallery
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="gallery-badge">
+                                    <span class="badge badge-primary">
+                                        <i class="fas fa-image mr-1"></i> <%= gallery.images.length %> Photos
+                                    </span>
+                                    <% if (gallery.isFeatured) { %>
+                                        <span class="badge badge-warning ml-2">
+                                            <i class="fas fa-star mr-1"></i> Featured
+                                        </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="gallery-card-body">
+                                <h3 class="gallery-card-title">
+                                    <a href="/gallery/<%= gallery._id %>"><%= gallery.title %></a>
+                                </h3>
+                                <div class="gallery-card-meta">
+                                    <% if (gallery.location) { %>
+                                        <span class="meta-item">
+                                            <i class="fas fa-map-marker-alt text-primary"></i> <%= gallery.location %>
+                                        </span>
+                                    <% } %>
+                                    <% if (gallery.eventDate) { %>
+                                        <span class="meta-item">
+                                            <i class="fas fa-calendar text-primary"></i> 
+                                            <%= new Date(gallery.eventDate).toLocaleDateString('en-IN', { 
+                                                day: 'numeric', 
+                                                month: 'short', 
+                                                year: 'numeric' 
+                                            }) %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                                <% if (gallery.description) { %>
+                                    <p class="gallery-card-description">
+                                        <%= gallery.description.length > 100 ? 
+                                            gallery.description.substring(0, 100) + '...' : 
+                                            gallery.description %>
+                                    </p>
+                                <% } %>
+                                <% if (gallery.event) { %>
+                                    <div class="gallery-event-link">
+                                        <a href="/events/<%= gallery.event._id %>" class="small">
+                                            <i class="fas fa-link mr-1"></i> View Event Details
+                                        </a>
+                                    </div>
+                                <% } %>
+                            </div>
+                            <div class="gallery-card-footer">
+                                <div class="row align-items-center">
+                                    <div class="col-6">
+                                        <span class="text-muted small">
+                                            <i class="fas fa-eye mr-1"></i> <%= gallery.views %> views
+                                        </span>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <span class="text-muted small">
+                                            <i class="fas fa-clock mr-1"></i> 
+                                            <%= new Date(gallery.createdAt).toLocaleDateString('en-IN', { 
+                                                day: 'numeric', 
+                                                month: 'short' 
+                                            }) %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="empty-state text-center py-5">
+                <div class="empty-state-icon mb-4">
+                    <i class="fas fa-images fa-4x text-muted"></i>
+                </div>
+                <h3>No galleries yet</h3>
+                <p class="text-muted">Check back soon for photos from our events and meetups</p>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<style>
+.gallery-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(68,28,138,0.12);
+}
+.gallery-card-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+.gallery-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.gallery-card:hover .gallery-card-image img {
+    transform: scale(1.1);
+}
+.gallery-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(68,28,138,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.gallery-card:hover .gallery-card-overlay {
+    opacity: 1;
+}
+.gallery-card-actions .btn {
+    border-radius: 30px;
+    padding: 8px 24px;
+    font-weight: 600;
+}
+.gallery-badge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+}
+.gallery-card-body {
+    padding: 20px;
+    flex: 1;
+}
+.gallery-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+.gallery-card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+.gallery-card-title a:hover {
+    color: #441c8a;
+}
+.gallery-card-meta {
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.meta-item {
+    font-size: 0.813rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.gallery-card-description {
+    color: #475569;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+.gallery-event-link {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+.gallery-card-footer {
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+}
+.page-header {
+    padding: 40px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+.page-subtitle {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 0;
+}
+.empty-state {
+    padding: 60px 20px;
+}
+.dropdown-item.active {
+    background: #441c8a;
+    color: white;
+}
+@media (max-width: 768px) {
+    .page-header {
+        padding: 30px 0;
+    }
+    .page-title {
+        font-size: 1.75rem;
+    }
+    .category-filter {
+        margin-top: 20px;
+        text-align: left;
+    }
+}
+</style>
+
+<%- include('../partials/footer') %>

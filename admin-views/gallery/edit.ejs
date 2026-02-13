@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - IBD India Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Same styles as create.ejs plus additional for image management */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1e1b4b 0%, #2d2a5e 100%);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .sidebar-brand span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 400;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: #441c8a;
+            color: white;
+            box-shadow: 0 8px 16px rgba(68,28,138,0.3);
+        }
+
+        .nav-item.logout {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: #fecaca;
+        }
+
+        .nav-item.logout:hover {
+            background: rgba(239,68,68,0.2);
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            color: #441c8a;
+            background: rgba(68,28,138,0.1);
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 1.25rem;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #f1f5f9;
+            border-radius: 40px;
+            font-size: 0.875rem;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .admin-badge i {
+            color: #441c8a;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #441c8a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(68,28,138,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2e1360;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(68,28,138,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #441c8a;
+            color: #441c8a;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #0f172a;
+        }
+
+        label i {
+            color: #441c8a;
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.938rem;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #441c8a;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(68,28,138,0.1);
+        }
+
+        /* Current Images */
+        .current-images {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .image-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-caption-edit {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .image-caption-edit input {
+            width: 100%;
+            padding: 6px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            background: white;
+        }
+
+        .image-delete {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .image-delete:hover {
+            background: #dc2626;
+            transform: scale(1.1);
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .upload-area:hover {
+            border-color: #441c8a;
+            background: #f1f5f9;
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: #441c8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .new-image-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { width: 240px; }
+            .main { margin-left: 240px; }
+            .current-images { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main { margin-left: 0; }
+            .form-row { grid-template-columns: 1fr; }
+            .current-images { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .current-images { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-images"></i>
+            <div>
+                <h2>IBD India<br><span>Gallery Admin</span></h2>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="/admin/gallery" class="nav-item">
+                <i class="fas fa-images"></i>
+                <span>All Galleries</span>
+            </a>
+            <a href="/admin/gallery/create" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create New</span>
+            </a>
+
+            <a href="/admin/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-edit"></i>
+                Edit Gallery
+            </h1>
+            <div class="admin-badge">
+                <i class="fas fa-user-circle"></i>
+                <%= admin ? admin.name : 'Admin' %>
+            </div>
+        </div>
+
+        <% if (locals.error) { %>
+        <div style="background: #fee2e2; color: #991b1b; padding: 1rem 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-exclamation-circle"></i>
+            <span><%= error %></span>
+        </div>
+        <% } %>
+
+        <div class="form-container">
+            <form action="/admin/gallery/<%= gallery._id %>" method="POST" enctype="multipart/form-data" id="editForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Gallery Title *</label>
+                        <input type="text" name="title" value="<%= gallery.title %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> Category</label>
+                        <select name="category">
+                            <option value="meetup" <%= gallery.category === 'meetup' ? 'selected' : '' %>>Meetup</option>
+                            <option value="conference" <%= gallery.category === 'conference' ? 'selected' : '' %>>Conference</option>
+                            <option value="summit" <%= gallery.category === 'summit' ? 'selected' : '' %>>Summit</option>
+                            <option value="workshop" <%= gallery.category === 'workshop' ? 'selected' : '' %>>Workshop</option>
+                            <option value="awareness" <%= gallery.category === 'awareness' ? 'selected' : '' %>>Awareness</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" name="location" value="<%= gallery.location || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Event Date</label>
+                        <input type="date" name="eventDate" value="<%= new Date(gallery.eventDate).toISOString().split('T')[0] %>">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea name="description" rows="4"><%= gallery.description || '' %></textarea>
+                </div>
+
+                <!-- Current Images -->
+                <div style="margin: 2rem 0;">
+                    <h3 style="font-size: 1.1rem; font-weight: 600; color: #0f172a; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-image" style="color: #441c8a;"></i>
+                        Current Images (<%= gallery.images.length %>)
+                    </h3>
+                    <div class="current-images" id="currentImages">
+                        <% gallery.images.forEach((image, index) => { %>
+                        <div class="image-card" data-image-id="<%= image._id %>">
+                            <img src="<%= image.url %>" alt="<%= image.caption || gallery.title %>">
+                            <div class="image-caption-edit">
+                                <input type="text" 
+                                       class="caption-input" 
+                                       value="<%= image.caption || '' %>" 
+                                       placeholder="Add caption..."
+                                       data-index="<%= index %>">
+                            </div>
+                            <button type="button" class="image-delete" onclick="deleteImage('<%= gallery._id %>', '<%= image._id %>')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <% }) %>
+                    </div>
+                    <input type="hidden" name="captions" id="captionsInput" value="">
+                </div>
+
+                <!-- Add New Images -->
+                <div style="margin: 2rem 0;">
+                    <h3 style="font-size: 1.1rem; font-weight: 600; color: #0f172a; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-cloud-upload-alt" style="color: #441c8a;"></i>
+                        Add More Images
+                    </h3>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p style="margin-top: 8px; color: #64748b;">Click or drag new images here</p>
+                        <input type="file" name="new_images" id="newImages" accept="image/*" multiple style="display: none;">
+                    </div>
+                    <div class="new-image-preview" id="newImagePreview"></div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/admin/gallery" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Delete single image
+        function deleteImage(galleryId, imageId) {
+            if (confirm('Delete this image?')) {
+                fetch(`/admin/gallery/${galleryId}/images/${imageId}`, {
+                    method: 'DELETE'
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const imgCard = document.querySelector(`[data-image-id="${imageId}"]`);
+                        if (imgCard) imgCard.remove();
+                    }
+                });
+            }
+        }
+
+        // Upload new images
+        document.getElementById('uploadArea').addEventListener('click', () => {
+            document.getElementById('newImages').click();
+        });
+
+        document.getElementById('newImages').addEventListener('change', function(e) {
+            const previewGrid = document.getElementById('newImagePreview');
+            previewGrid.innerHTML = '';
+
+            Array.from(this.files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'image-card';
+                    div.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <div class="image-caption-edit">
+                            <input type="text" name="new_caption_${index}" placeholder="Add caption...">
+                        </div>
+                    `;
+                    previewGrid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // Collect captions before submit
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            const captions = [];
+            document.querySelectorAll('.caption-input').forEach(input => {
+                captions.push(input.value);
+            });
+            document.getElementById('captionsInput').value = JSON.stringify(captions);
+
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>

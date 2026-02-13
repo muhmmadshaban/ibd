@@ -1,0 +1,190 @@
+
+<section class="gallery-single-section py-5">
+    <div class="container">
+        <!-- Gallery Header -->
+        <div class="gallery-header mb-5">
+            <div class="row align-items-end">
+                <div class="col-md-8">
+                    <h1 class="gallery-title"><%= gallery.title %></h1>
+                    <div class="gallery-meta">
+                        <% if (gallery.location) { %>
+                            <span class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i> <%= gallery.location %>
+                            </span>
+                        <% } %>
+                        <span class="meta-item">
+                            <i class="fas fa-calendar-alt"></i> 
+                            <%= new Date(gallery.eventDate).toLocaleDateString('en-IN', { 
+                                day: 'numeric', 
+                                month: 'long', 
+                                year: 'numeric' 
+                            }) %>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-tag"></i> 
+                            <%= gallery.category.charAt(0).toUpperCase() + gallery.category.slice(1) %>
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-image"></i> 
+                            <%= gallery.images.length %> Photos
+                        </span>
+                    </div>
+                    <% if (gallery.description) { %>
+                        <div class="gallery-description mt-3">
+                            <p><%= gallery.description %></p>
+                        </div>
+                    <% } %>
+                </div>
+                <div class="col-md-4 text-md-right">
+                    <button class="btn btn-outline-primary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back to Gallery
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Grid -->
+        <div class="gallery-grid">
+            <% gallery.images.forEach((image, index) => { %>
+                <div class="gallery-grid-item">
+                    <a href="<%= image.url %>" data-lightbox="gallery" data-title="<%= image.caption || gallery.title %>">
+                        <img src="<%= image.url %>" alt="<%= image.caption || gallery.title %>">
+                        <% if (image.caption) { %>
+                            <div class="image-caption">
+                                <span><%= image.caption %></span>
+                            </div>
+                        <% } %>
+                    </a>
+                </div>
+            <% }) %>
+        </div>
+
+        <!-- Share Section -->
+        <div class="share-section mt-5 text-center">
+            <h4>Share this gallery</h4>
+            <div class="share-buttons mt-3">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent('https://' + req.headers.host + '/gallery/' + gallery._id) %>" 
+                   target="_blank" class="btn btn-outline-primary btn-sm mx-1">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://twitter.com/intent/tweet?url=<%= encodeURIComponent('https://' + req.headers.host + '/gallery/' + gallery._id) %>&text=<%= encodeURIComponent(gallery.title) %>" 
+                   target="_blank" class="btn btn-outline-primary btn-sm mx-1">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+                <a href="https://wa.me/?text=<%= encodeURIComponent(gallery.title + ' ' + 'https://' + req.headers.host + '/gallery/' + gallery._id) %>" 
+                   target="_blank" class="btn btn-outline-primary btn-sm mx-1">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox2 for image viewing -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+<style>
+.gallery-single-section {
+    padding: 40px 0;
+}
+.gallery-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+.gallery-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+.meta-item {
+    font-size: 0.95rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.meta-item i {
+    color: #441c8a;
+}
+.gallery-description {
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.7;
+    max-width: 800px;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+.gallery-grid-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+.gallery-grid-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 24px rgba(68,28,138,0.15);
+}
+.gallery-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.gallery-grid-item:hover img {
+    transform: scale(1.1);
+}
+.gallery-grid-item a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.gallery-grid-item:hover .image-caption {
+    opacity: 1;
+}
+.share-section {
+    padding: 40px 0;
+    border-top: 1px solid #e2e8f0;
+}
+.share-section h4 {
+    color: #1e293b;
+    font-weight: 600;
+}
+.share-buttons .btn {
+    border-radius: 30px;
+    padding: 8px 20px;
+}
+@media (max-width: 1024px) {
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-title { font-size: 2rem; }
+}
+@media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+}
+</style>

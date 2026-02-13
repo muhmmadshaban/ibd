@@ -1,48 +1,176 @@
+<!-- Our Team Page -->
 <div class="container">
-    <h1 class="page-title text-center">Our Team</h1>
-    
+    <!-- Page Header -->
+    <div class="team-header">
+        <h1 class="team-title">Our Team</h1>
+        <div class="title-underline"></div>
+        <p class="team-subtitle">Meet the dedicated individuals working to support the IBD community in India</p>
+    </div>
+
+    <!-- Team Grid -->
     <div class="team-grid">
         <% if (team && team.length > 0) { %>
             <% team.forEach(member => { %>
-                <div class="team-card">
-                    <img src="<%= member.image %>" alt="<%= member.name %>" class="team-img">
-                    <h3 class="team-name"><%= member.name %></h3>
-                    <p class="team-role"><%= member.role %></p>
-                    <% if (member.bio) { %>
-                        <p style="color: var(--dark-gray);"><%= member.bio %></p>
-                    <% } %>
+                <div class="team-card fade-in">
+                    <div class="team-img-wrapper">
+                        <img src="<%= member.image %>" alt="<%= member.name %>" class="team-img">
+                        <div class="team-social">
+                            <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="mailto:<%= member.email || '#' %>" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name"><%= member.name %></h3>
+                        <p class="team-role"><%= member.role %></p>
+                        <% if (member.bio) { %>
+                            <p class="team-bio"><%= member.bio %></p>
+                        <% } %>
+                    </div>
                 </div>
             <% }) %>
         <% } else { %>
-            <!-- Static team members if no data in DB -->
-            <div class="team-card">
-                <img src="/images/team/placeholder.jpg" alt="Founder" class="team-img">
-                <h3 class="team-name">Founder Name</h3>
-                <p class="team-role">Founder & President</p>
+            <!-- Leadership Team -->
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/founder.jpg" alt="Founder" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:founder@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Priya Sharma</h3>
+                    <p class="team-role">Founder & President</p>
+                    <p class="team-bio">Living with IBD since 2010. Passionate about patient advocacy and community building.</p>
+                </div>
             </div>
-            <div class="team-card">
-                <img src="/images/team/placeholder.jpg" alt="Team Member" class="team-img">
-                <h3 class="team-name">Team Member</h3>
-                <p class="team-role">Mental Health Coordinator</p>
+
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/mental-health.jpg" alt="Mental Health Coordinator" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:mentalhealth@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Anjali Menon</h3>
+                    <p class="team-role">Mental Health Coordinator</p>
+                    <p class="team-bio">Clinical psychologist specializing in chronic illness support and trauma-informed care.</p>
+                </div>
             </div>
-            <div class="team-card">
-                <img src="/images/team/placeholder.jpg" alt="Team Member" class="team-img">
-                <h3 class="team-name">Team Member</h3>
-                <p class="team-role">Community Manager</p>
+
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/community.jpg" alt="Community Manager" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:community@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Rahul Verma</h3>
+                    <p class="team-role">Community Manager</p>
+                    <p class="team-bio">Managing WhatsApp and Facebook communities with 5000+ members across India.</p>
+                </div>
             </div>
-            <div class="team-card">
-                <img src="/images/team/placeholder.jpg" alt="Team Member" class="team-img">
-                <h3 class="team-name">Team Member</h3>
-                <p class="team-role">Resource Coordinator</p>
+
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/resource.jpg" alt="Resource Coordinator" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:resources@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Meera Krishnan</h3>
+                    <p class="team-role">Resource Coordinator</p>
+                    <p class="team-bio">Connecting patients with financial aid, medication support, and doctor referrals.</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/research.jpg" alt="Research Lead" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:research@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Arjun Nair</h3>
+                    <p class="team-role">Research Lead</p>
+                    <p class="team-bio">Leading patient-centered research initiatives and academic collaborations.</p>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-img-wrapper">
+                    <img src="/images/team/advocacy.jpg" alt="Advocacy Lead" class="team-img">
+                    <div class="team-social">
+                        <a href="#" class="team-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="team-social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:advocacy@ibdindia.org" class="team-social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Kavita Reddy</h3>
+                    <p class="team-role">Advocacy Lead</p>
+                    <p class="team-bio">Representing patient voices at national and international policy forums.</p>
+                </div>
             </div>
         <% } %>
     </div>
-    
-    <div class="card mt-5">
-        <div class="card-content text-center">
+
+    <!-- Join Our Team Section -->
+    <div class="join-team-section fade-in">
+        <div class="join-team-card">
+            <div class="join-team-icon">
+                <i class="fas fa-hands-helping"></i>
+            </div>
             <h2>Join Our Team</h2>
-            <p class="mb-4">We're always looking for passionate volunteers to help us expand our reach and impact.</p>
-            <a href="/contact" class="btn btn-primary">Get Involved</a>
+            <p>We're always looking for passionate volunteers to help us expand our reach and impact. Whether you're a medical professional, counselor, writer, or simply someone who wants to make a difference, we'd love to hear from you.</p>
+            <div class="join-team-buttons">
+                <a href="/contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Get Involved
+                </a>
+                <a href="/contact/support" class="btn btn-secondary">
+                    <i class="fas fa-heart"></i> Volunteer Opportunities
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advisory Board Section -->
+    <div class="advisory-section">
+        <h2 class="section-heading text-center">
+            <i class="fas fa-user-tie" style="color: var(--primary);"></i>
+            Advisory Board
+        </h2>
+        
+        <div class="advisory-grid">
+            <div class="advisory-card">
+                <img src="/images/advisory/dr-kumar.jpg" alt="Dr. Kumar" class="advisory-img">
+                <h4>Dr. Suresh Kumar</h4>
+                <p>Senior Gastroenterologist, AIIMS Delhi</p>
+            </div>
+            <div class="advisory-card">
+                <img src="/images/advisory/dr-patil.jpg" alt="Dr. Patil" class="advisory-img">
+                <h4>Dr. Meera Patil</h4>
+                <p>Clinical Psychologist, NIMHANS</p>
+            </div>
+            <div class="advisory-card">
+                <img src="/images/advisory/dr-venkat.jpg" alt="Dr. Venkat" class="advisory-img">
+                <h4>Dr. Venkat Raman</h4>
+                <p>IBD Specialist, Apollo Hospitals</p>
+            </div>
         </div>
     </div>
 </div>

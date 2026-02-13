@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - IBD India Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1e1b4b 0%, #2d2a5e 100%);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .sidebar-brand h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .sidebar-brand span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 400;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: #441c8a;
+            color: white;
+            box-shadow: 0 8px 16px rgba(68,28,138,0.3);
+        }
+
+        .nav-item.logout {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            color: #fecaca;
+        }
+
+        .nav-item.logout:hover {
+            background: rgba(239,68,68,0.2);
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header h1 i {
+            color: #441c8a;
+            background: rgba(68,28,138,0.1);
+            padding: 10px;
+            border-radius: 14px;
+            font-size: 1.25rem;
+        }
+
+        .admin-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #f1f5f9;
+            border-radius: 40px;
+            font-size: 0.875rem;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .admin-badge i {
+            color: #441c8a;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #441c8a;
+            color: white;
+            box-shadow: 0 4px 12px rgba(68,28,138,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2e1360;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(68,28,138,0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #441c8a;
+            color: #441c8a;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.813rem;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.938rem;
+            border: 1px solid transparent;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        .alert i {
+            font-size: 1.1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(68,28,138,0.08);
+            border-color: #441c8a20;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .stat-info p {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px rgba(68,28,138,0.08);
+            border-color: #441c8a20;
+        }
+
+        .gallery-preview {
+            height: 200px;
+            background: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover .gallery-preview img {
+            transform: scale(1.05);
+        }
+
+        .image-count {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .gallery-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.813rem;
+            color: #64748b;
+        }
+
+        .gallery-meta i {
+            color: #441c8a;
+            width: 14px;
+            margin-right: 4px;
+        }
+
+        .gallery-description {
+            color: #475569;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main {
+                margin-left: 240px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .main {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-images"></i>
+            <div>
+                <h2>IBD India<br><span>Gallery Admin</span></h2>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="/admin/gallery" class="nav-item active">
+                <i class="fas fa-images"></i>
+                <span>All Galleries</span>
+            </a>
+            <a href="/admin/gallery/create" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create New</span>
+            </a>
+
+            <a href="/admin/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-images"></i>
+                All Galleries
+            </h1>
+            <div class="admin-badge">
+                <i class="fas fa-user-circle"></i>
+                <%= admin ? admin.name : 'Admin' %>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <% if (locals.success) { %>
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <span><%= success %></span>
+        </div>
+        <% } %>
+
+        <% if (locals.error) { %>
+        <div class="alert alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span><%= error %></span>
+        </div>
+        <% } %>
+
+        <!-- Stats Summary -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(68,28,138,0.1); color: #441c8a;">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= galleries ? galleries.length : 0 %></h3>
+                    <p>Total Galleries</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(16,185,129,0.1); color: #10b981;">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>
+                        <% 
+                        let totalImages = 0;
+                        if (galleries) {
+                            galleries.forEach(g => { totalImages += g.images ? g.images.length : 0; });
+                        }
+                        %>
+                        <%= totalImages %>
+                    </h3>
+                    <p>Total Images</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(245,158,11,0.1); color: #f59e0b;">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>
+                        <% 
+                        let thisMonth = 0;
+                        const now = new Date();
+                        if (galleries) {
+                            galleries.forEach(g => {
+                                const d = new Date(g.eventDate);
+                                if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
+                                    thisMonth++;
+                                }
+                            });
+                        }
+                        %>
+                        <%= thisMonth %>
+                    </h3>
+                    <p>This Month</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(99,102,241,0.1); color: #6366f1;">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= galleries ? galleries.reduce((acc, g) => acc + (g.images ? g.images.length : 0), 0) : 0 %></h3>
+                    <p>Images Uploaded</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+            <a href="/admin/gallery/create" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i>
+                Create New Gallery
+            </a>
+        </div>
+
+        <!-- Gallery Grid -->
+        <% if (galleries && galleries.length > 0) { %>
+        <div class="gallery-grid">
+            <% galleries.forEach(gallery => { %>
+            <div class="gallery-card">
+                <div class="gallery-preview">
+                    <% if (gallery.images && gallery.images.length > 0) { %>
+                    <img src="<%= gallery.images[0].url %>" alt="<%= gallery.title %>">
+                    <% } else { %>
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8;">
+                        <i class="fas fa-image fa-3x"></i>
+                    </div>
+                    <% } %>
+                    <span class="image-count">
+                        <i class="fas fa-image"></i> <%= gallery.images ? gallery.images.length : 0 %>
+                    </span>
+                </div>
+                <div class="gallery-info">
+                    <h3 class="gallery-title"><%= gallery.title %></h3>
+                    <div class="gallery-meta">
+                        <% if (gallery.location) { %>
+                        <span><i class="fas fa-map-marker-alt"></i> <%= gallery.location %></span>
+                        <% } %>
+                        <span><i class="fas fa-calendar"></i> <%= new Date(gallery.eventDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                        <span><i class="fas fa-tag"></i> <%= gallery.category || 'meetup' %></span>
+                    </div>
+                    <% if (gallery.description) { %>
+                    <div class="gallery-description">
+                        <%= gallery.description.substring(0, 100) %><%= gallery.description.length > 100 ? '...' : '' %>
+                    </div>
+                    <% } %>
+                    <div class="gallery-actions">
+                        <a href="/admin/gallery/<%= gallery._id %>/edit" class="btn btn-outline btn-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <button onclick="deleteGallery('<%= gallery._id %>')" class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+        <% } else { %>
+        <div class="empty-state">
+            <i class="fas fa-images"></i>
+            <h3>No galleries yet</h3>
+            <p>Create your first gallery to start uploading photos from events and meetups.</p>
+            <a href="/admin/gallery/create" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Create Your First Gallery
+            </a>
+        </div>
+        <% } %>
+    </div>
+
+    <script>
+        function deleteGallery(id) {
+            if (confirm('⚠️ Are you sure?\n\nThis will permanently delete the gallery and ALL images from Cloudinary. This action cannot be undone.')) {
+                fetch('/admin/gallery/' + id, { method: 'DELETE' })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        } else {
+                            alert('Failed to delete gallery');
+                        }
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        alert('Error deleting gallery');
+                    });
+            }
+        }
+
+        // Auto-hide alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

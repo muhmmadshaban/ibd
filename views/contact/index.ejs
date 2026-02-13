@@ -1,104 +1,221 @@
+<!-- Add Font Awesome in layout.ejs head section - DO NOT ADD HERE -->
+<!-- THIS LINE SHOULD BE IN layout.ejs, NOT HERE -->
+
 <div class="container">
-    <div class="row justify-center">
-        <div class="col-md-10">
-            <h1 class="page-title text-center">Contact Us</h1>
-            
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-content">
-                            <h2 style="color: var(--primary); font-family: var(--font-primary); margin-bottom: 24px;">Get in Touch</h2>
-                            
-                            <div style="margin-bottom: 24px;">
-                                <h3 style="font-size: 18px; margin-bottom: 8px;">Email</h3>
-                                <p><a href="mailto:reachibdindia@gmail.com" style="color: var(--primary);">reachibdindia@gmail.com</a></p>
-                            </div>
-                            
-                            <div style="margin-bottom: 24px;">
-                                <h3 style="font-size: 18px; margin-bottom: 8px;">Registered Address</h3>
-                                <p>
-                                    3639/A, 4th B Main Road,<br>
-                                    Gayathri Nagar, Bangalore,<br>
-                                    Karnataka 560021, India
-                                </p>
-                            </div>
-                            
-                            <div>
-                                <h3 style="font-size: 18px; margin-bottom: 8px;">Follow Us</h3>
-                                <div class="social-links" style="justify-content: flex-start;">
-                                    <a href="https://www.facebook.com/india.ibd" target="_blank" class="social-link" style="color: var(--primary);">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.093 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.563V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-                                        </svg>
-                                    </a>
-                                    <a href="https://www.instagram.com/india.ibd" target="_blank" class="social-link" style="color: var(--primary);">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M12 2c5.523 0 10 4.476 10 10 0 5.523-4.477 10-10 10-5.522 0-10-4.477-10-10C2 6.478 6.478 2 12 2z"/>
-                                        </svg>
-                                    </a>
-                                    <a href="https://www.x.com/ibd_india" target="_blank" class="social-link" style="color: var(--primary);">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M14.933 17.2645L7.44211 6.77221H9.06447L16.5654 17.2645H14.933Z"/>
-                                        </svg>
-                                    </a>
-                                    <a href="https://www.youtube.com/channel/UCebI5Lcnr-gkY_SawWQfYtQ" target="_blank" class="social-link" style="color: var(--primary);">
-                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10A10 10 0 0012 2z"/>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Success Message -->
+    <% if (locals.success && success === true) { %>
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i>
+        <div class="alert-content">
+            <h4>Thank You for Contacting Us!</h4>
+            <p>Your message has been sent successfully. We'll get back to you within 24-48 hours.</p>
+        </div>
+        <button class="alert-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <% } %>
+
+    <!-- Error Message -->
+    <% if (locals.error && error === true) { %>
+    <div class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <div class="alert-content">
+            <h4>Something Went Wrong</h4>
+            <p>Please fill all required fields and try again. If the problem persists, email us directly at <a href="mailto:reachibdindia@gmail.com" style="color: #721c24; font-weight: bold; text-decoration: underline;">reachibdindia@gmail.com</a>.</p>
+        </div>
+        <button class="alert-close" onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <% } %>
+
+    <!-- Page Header -->
+    <div class="contact-header">
+        <h1 class="contact-title">Get in Touch</h1>
+        <p class="contact-subtitle">We're here to listen, support, and help. Reach out to us anytime.</p>
+    </div>
+
+    <div class="contact-grid">
+        <!-- Left Column - Contact Info Cards -->
+        <div class="contact-info-column">
+            <!-- Email Card -->
+            <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                    <i class="fas fa-envelope"></i>
                 </div>
-                
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-content">
-                            <h2 style="color: var(--primary); font-family: var(--font-primary); margin-bottom: 24px;">Send us a Message</h2>
-                            
-                            <form action="/contact/submit" method="POST" id="contactForm">
-                                <div class="form-group">
-                                    <label for="name" class="form-label">Full Name *</label>
-                                    <input type="text" class="form-control" id="name" name="name" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="email" class="form-label">Email *</label>
-                                    <input type="email" class="form-control" id="email" name="email" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="phone" class="form-label">Phone Number</label>
-                                    <input type="tel" class="form-control" id="phone" name="phone">
-                                    <small style="color: var(--dark-gray);">Include your contact number for a faster response</small>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="subject" class="form-label">Subject *</label>
-                                    <input type="text" class="form-control" id="subject" name="subject" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label for="message" class="form-label">Message *</label>
-                                    <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                            </form>
-                        </div>
+                <div class="contact-info-content">
+                    <h3>Email Us</h3>
+                    <p>For general inquiries and support</p>
+                    <a href="mailto:reachibdindia@gmail.com" class="contact-info-link">
+                        reachibdindia@gmail.com
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Address Card -->
+            <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-info-content">
+                    <h3>Visit Us</h3>
+                    <p>Registered Office</p>
+                    <address class="contact-address">
+                        3639/A, 4th B Main Road,<br>
+                        Gayathri Nagar, Bangalore,<br>
+                        Karnataka 560021, India
+                    </address>
+                </div>
+            </div>
+
+            <!-- Response Time Card -->
+            <div class="contact-info-card">
+                <div class="contact-icon-wrapper">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="contact-info-content">
+                    <h3>Response Time</h3>
+                    <p>We aim to respond within</p>
+                    <div class="response-badge">24-48 hours</div>
+                </div>
+            </div>
+
+            <!-- Connect Card -->
+            <div class="contact-info-card connect-card">
+                <div class="contact-icon-wrapper">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <div class="contact-info-content">
+                    <h3>Connect With Us</h3>
+                    <p>Follow us on social media</p>
+                    <div class="contact-social-links">
+                        <a href="https://www.facebook.com/india.ibd" target="_blank" class="contact-social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/india.ibd" target="_blank" class="contact-social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.x.com/ibd_india" target="_blank" class="contact-social-link" title="X (Twitter)">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="https://www.youtube.com/channel/UCebI5Lcnr-gkY_SawWQfYtQ" target="_blank" class="contact-social-link" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://wa.me/918105401351" target="_blank" class="contact-social-link" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
                     </div>
                 </div>
             </div>
-            
-            <div class="card mt-4">
-                <div class="card-content">
-                    <h2 style="color: var(--primary); font-family: var(--font-primary); margin-bottom: 24px;">Support Us</h2>
-                    <p class="mb-3">Your support helps us continue our mission of empowering IBD patients across India.</p>
-                    <div class="d-flex gap-3">
-                        <a href="/donate" class="btn btn-primary">Donate Now</a>
-                        <a href="/contact/support" class="btn btn-secondary">Volunteer</a>
+        </div>
+
+        <!-- Right Column - Contact Form -->
+        <div class="contact-form-column">
+            <div class="contact-form-card">
+                <div class="contact-form-header">
+                    <h2>Send us a Message</h2>
+                    <p>We'd love to hear from you. Please fill out this form.</p>
+                </div>
+                
+                <form action="/contact/submit" method="POST" id="contactForm" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-user"></i>
+                                Full Name <span class="required">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
                     </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Email Address <span class="required">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="form-label">
+                                <i class="fas fa-phone"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number (for faster response)">
+                            <small class="form-text">We'll use this only if we need to reach you quickly.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject" class="form-label">
+                                <i class="fas fa-tag"></i>
+                                Subject <span class="required">*</span>
+                            </label>
+                            <select class="form-control" id="subject" name="subject" required>
+                                <option value="" disabled selected>Select a subject</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Support Request">Support Request</option>
+                                <option value="Financial Aid">Financial Aid</option>
+                                <option value="Volunteer">Volunteer Opportunity</option>
+                                <option value="Donation">Donation Related</option>
+                                <option value="Partnership">Partnership / Collaboration</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment"></i>
+                                Message <span class="required">*</span>
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="How can we help you? Please share details..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <button type="submit" class="contact-submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>
+                            <i class="fas fa-shield-alt"></i>
+                            Your information is safe with us. We'll never share your details.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Section -->
+    <div class="contact-support-section">
+        <div class="contact-support-card">
+            <div class="contact-support-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="contact-support-content">
+                <h3>Support Our Mission</h3>
+                <p>Your contribution helps us provide free mental health care, financial aid, and support resources to IBD patients across India.</p>
+                <div class="contact-support-buttons">
+                    <a href="/donate" class="btn btn-primary">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        Donate Now
+                    </a>
+                    <a href="/contact/support" class="btn btn-secondary">
+                        <i class="fas fa-hands-helping"></i>
+                        Become a Volunteer
+                    </a>
                 </div>
             </div>
         </div>
@@ -106,21 +223,61 @@
 </div>
 
 <script>
-    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
-        e.preventDefault();
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contactForm');
         
-        // Simple form validation
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value.trim();
-        const message = document.getElementById('message').value.trim();
-        
-        if (!name || !email || !subject || !message) {
-            alert('Please fill in all required fields');
-            return;
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form fields
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                
+                // Validation
+                if (!name) {
+                    alert('Please enter your full name');
+                    document.getElementById('name').focus();
+                    return;
+                }
+                
+                if (!email) {
+                    alert('Please enter your email address');
+                    document.getElementById('email').focus();
+                    return;
+                }
+                
+                // Basic email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address');
+                    document.getElementById('email').focus();
+                    return;
+                }
+                
+                if (!subject) {
+                    alert('Please select a subject');
+                    document.getElementById('subject').focus();
+                    return;
+                }
+                
+                if (!message) {
+                    alert('Please enter your message');
+                    document.getElementById('message').focus();
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = document.querySelector('.contact-submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                
+                // Submit the form
+                this.submit();
+            });
         }
-        
-        // Submit form
-        this.submit();
     });
 </script>

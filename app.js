@@ -11,8 +11,8 @@ const app = express();
 
 // Database connection
 mongoose.connect(process.env.MONGODB_URI)
-    .then(() => console.log('MongoDB connected'))
-    .catch(err => console.log(err));
+    .then(() => console.log('✅ MongoDB connected'))
+    .catch(err => console.log('❌ MongoDB error:', err));
 
 // Middleware
 app.use(express.json());
@@ -20,11 +20,25 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(methodOverride('_method'));
 app.use(expressLayouts);
-app.use(express.static("public"));
+// 🚨 NUKE LAYOUTS FOR ADMIN ROUTES
+app.use('/admin', (req, res, next) => {
+    // Kill layouts at app level
+    req.app.locals.layout = false;
+    res.locals.layout = false;
+    
+    // Monkey patch render to force layout:false for admin
+    const originalRender = res.render;
+    res.render = function(view, options, callback) {
+        options = options || {};
+        options.layout = false;
+        return originalRender.call(this, view, options, callback);
+    };
+    next();
+});
 
 // Session
 app.use(session({
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'ibd_india_secret',
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
@@ -33,21 +47,40 @@ app.use(session({
     cookie: { maxAge: 1000 * 60 * 60 * 24 }
 }));
 
-// EJS setup
+// EJS setup - MULTIPLE VIEWS FOLDERS
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', [
+    path.join(__dirname, 'views'),        // Main website views
+    path.join(__dirname, 'admin-views')   // Admin panel views
+]);
 app.set('layout', 'layout');
 app.set("layout extractScripts", true);
 app.set("layout extractStyles", true);
 
 // Routes
-app.use('/', require('./routes/index'));
-app.use('/about', require('./routes/about'));
-app.use('/resources', require('./routes/resources'));
-app.use('/events', require('./routes/events'));
-app.use('/contact', require('./routes/contact'));
-app.use('/donate', require('./routes/donate'));
-app.use('/publications', require('./routes/publications'));
+const indexRouter = require('./routes/index');
+const aboutRouter = require('./routes/about');
+const resourcesRouter = require('./routes/resources');
+const eventsRouter = require('./routes/events');
+const contactRouter = require('./routes/contact');
+const donateRouter = require('./routes/donate');
+const galleryJsonRoutes = require('./routes/gallery-json');
+const adminGalleryJsonRoutes = require('./routes/admin-gallery-json');
+const publicationsRouter = require('./routes/publications');
+const adminRoutes = require('./routes/admin');
+const galleryRoutes = require('./routes/gallery');
+
+app.use('/', indexRouter);
+app.use('/gallery', galleryRoutes);
+app.use('/about', aboutRouter);
+app.use('/gallery', galleryJsonRoutes);
+app.use('/admin', adminGalleryJsonRoutes);
+app.use('/resources', resourcesRouter);
+app.use('/events', eventsRouter);
+app.use('/contact', contactRouter);
+app.use('/donate', donateRouter);
+app.use('/admin', adminRoutes);
+app.use('/publications', publicationsRouter);
 
 // 404 Handler
 app.use((req, res) => {
@@ -65,5 +98,5 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`✅ Server running on http://localhost:${PORT}`);
 });

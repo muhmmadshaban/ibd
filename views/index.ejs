@@ -6,7 +6,7 @@
         <div class="row justify-center">
             <div class="col-md-8 text-center">
                 <p class="about-text">
-                    <%- about ? about.content : 'IBD Patient Support Foundation (India), also known as IBD India, is a registered non-profit organization working to support persons with Inflammatory Bowel Diseases (IBD) in India.' %>
+                    <%- about ? about.content : 'IBD Patient Support Foundation (India), also known as <strong>IBD India</strong>, is a registered non-profit organization working to support persons with Inflammatory Bowel Diseases (IBD) in India.' %>
                 </p>
                 <a href="/about" class="btn btn-primary">Learn More</a>
             </div>
@@ -87,12 +87,12 @@
     </div>
 </section>
 
-<!-- Events Gallery - Dynamic from Database -->
+<!-- Events Gallery -->
 <% if (events && events.length > 0) { %>
     <% 
     const meetupEvents = events.filter(e => e.category === 'meetup').slice(0, 3);
     const conferenceEvents = events.filter(e => e.category === 'conference').slice(0, 6);
-    const summitEvents = events.filter(e => e.category === 'summit' || e.title.includes('Bridging Rare')).slice(0, 3);
+    const summitEvents = events.filter(e => e.category === 'summit' || (e.title && e.title.includes('Bridging Rare'))).slice(0, 3);
     %>
     
     <% if (meetupEvents.length > 0) { %>
